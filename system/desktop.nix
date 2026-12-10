@@ -28,6 +28,9 @@
   services.gvfs.enable = true;
   services.udisks2.enable = true;
 
+  # Нужен home-manager для настроек GTK (тёмная схема).
+  programs.dconf.enable = true;
+
   # Electron и прочие приложения — нативно в Wayland.
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
