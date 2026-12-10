@@ -10,9 +10,9 @@
     firefox
     telegram-desktop
     spotify
-    kdePackages.ktorrent
-    kdePackages.kwalletmanager
-    blueman
+    qbittorrent
+    thunar
+    seahorse
     vscode
     chezmoi
   ];
