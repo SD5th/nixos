@@ -1,14 +1,35 @@
 { pkgs, ... }:
 
 {
-  services.xserver.enable = true;
-  services.desktopManager.plasma6.enable = true;
+  # Сам sway включается здесь (сессия, PAM для swaylock, polkit, портал),
+  # а его настройки лежат в packages/sway.nix через home-manager.
+  programs.sway = {
+    enable = true;
+    wrapperFeatures.gtk = true;
+  };
 
-  services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
+  services.greetd = {
+    enable = true;
+    settings.default_session = {
+      command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd sway";
+      user = "greeter";
+    };
+  };
 
-  security.pam.services.sddm.kwallet.enable = true;
-  security.pam.services.login.kwallet.enable = true;
+  # Хранилище секретов вместо kwallet. Разблокируется при входе через greetd.
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
+  security.polkit.enable = true;
+
+  # Модуль sway уже включает wlr- и gtk-порталы; здесь только секреты.
+  xdg.portal.config.sway."org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+
+  # Для файлового менеджера: корзина, монтирование, сетевые ресурсы.
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+
+  # Electron и прочие приложения — нативно в Wayland.
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   security.rtkit.enable = true;
   services.pipewire = {
@@ -17,13 +38,4 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
-
-  services.xserver.excludePackages = [
-    pkgs.xterm
-  ];
-
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    discover
-    qrca
-  ];
 }
