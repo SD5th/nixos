@@ -13,7 +13,6 @@
     qbittorrent
     thunar
     seahorse
-    vscode
     chezmoi
   ];
 }
