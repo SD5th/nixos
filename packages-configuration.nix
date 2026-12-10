@@ -6,8 +6,4 @@ let
 in
 {
   imports = map (name: ./packages + "/${name}") nixFiles;
-
-  home.username = "sd5th";
-  home.homeDirectory = "/home/sd5th";
-  home.stateVersion = "26.05";
 }

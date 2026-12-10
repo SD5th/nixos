@@ -32,7 +32,16 @@
               inherit inputs;
             };
             backupFileExtension = "backup";
-            users.sd5th = import ./packages-configuration.nix;
+            users.sd5th = {
+              imports = [
+                ./packages-configuration.nix
+                ./session-configuration.nix
+              ];
+
+              home.username = "sd5th";
+              home.homeDirectory = "/home/sd5th";
+              home.stateVersion = "26.05";
+            };
           };
         })
       ];
