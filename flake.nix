@@ -2,10 +2,10 @@
   description = "NixOS configuration for mentomori";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-master.url = "github:NixOS/nixpkgs/master";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
@@ -40,7 +40,7 @@
 
               home.username = "sd5th";
               home.homeDirectory = "/home/sd5th";
-              home.stateVersion = "26.05";
+              home.stateVersion = "26.11";
             };
           };
         })
