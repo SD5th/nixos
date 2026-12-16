@@ -3,6 +3,7 @@
 {
   home.packages = with pkgs; [
     git
+    glow
     wget
     curl
     htop
