@@ -13,7 +13,6 @@
     spotify
     kdePackages.ktorrent
     kdePackages.kwalletmanager
-    vscode
     reaper
     chezmoi
   ];
