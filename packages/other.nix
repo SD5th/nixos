@@ -15,5 +15,6 @@
     kdePackages.kwalletmanager
     reaper
     chezmoi
+    obsidian
   ];
 }
