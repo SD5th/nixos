@@ -12,7 +12,7 @@
     spotify
     kdePackages.ktorrent
     kdePackages.kwalletmanager
-    haruna
+    kdePackages.dragon
     chezmoi
     obsidian
   ];
