@@ -14,6 +14,7 @@
     kdePackages.kwalletmanager
     kdePackages.dragon
     chezmoi
+    pinta
     obsidian
   ];
 }
